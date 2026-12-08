@@ -11,3 +11,8 @@ screenshot*.png
 shots/
 .freebuff/
 *.log
+
+# exported personal data (student enquiries)
+seed/leads.json
+seed/leads.sql
+backup.sql

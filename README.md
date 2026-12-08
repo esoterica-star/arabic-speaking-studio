@@ -21,8 +21,7 @@ Workers account with no Freebuff-specific code, SDK, or API.
 | `public/index.html` | Page shell; content is rendered client-side from `/api/content` |
 | `public/app.js` | Content renderer, navigation, editor UI, form submission |
 | `public/styles.css` | All styling |
-| `public/admin/discovery.html` | Leads / discovery-form dashboard (needs login) |
-| `public/discovery.html` | Public multi-step discovery form |
+| `public/admin/discovery.html` | Signed-in archive of past discovery submissions |
 | `public/assets/` | `hero.jpg`, `logo.webp` |
 | `wrangler.jsonc` | Deployment config (worker name, assets, D1 binding, compat date) |
 | `schema.sql` | D1 schema, runnable with `wrangler d1 execute --file` |
@@ -128,7 +127,7 @@ Cloudflare (free plan is fine):
 
 ```bash
 npm run check     # syntax of worker.js and public/app.js
-npm run smoke     # 16 end-to-end checks against a running `npm run dev`
+npm run smoke     # 17 end-to-end checks against a running `npm run dev`
 ```
 
 `scripts/smoke-test.sh` expects the local server on `http://127.0.0.1:8788`. It
@@ -181,8 +180,7 @@ npx wrangler d1 execute tahir-arabic-studio --remote \
 | `/api/leads` | POST | – | Booking form submission |
 | `/api/leads` | GET | session | List leads |
 | `/api/leads/:id` | DELETE | session | Delete a lead |
-| `/api/discovery` | POST | – | Discovery form submission |
-| `/api/discovery/form` | GET | – | Discovery form definition |
+| `/api/discovery`, `/api/discovery/form` | POST / GET | – | Removed before launch — return `404` |
 | `/api/discovery/admin/list` | GET | session | Submissions list |
 | `/api/discovery/admin/item` | GET / DELETE | session | One submission |
 | `/api/discovery/admin/status` | POST | session | Update submission status |
@@ -197,9 +195,9 @@ There is no paid dependency in this repository, and nothing here bills per user.
 - **Cloudflare Workers free plan** — 100,000 requests/day; this is a small
   brochure site (a few thousand requests/month), so it stays free.
 - **D1 free tier** — 5 GB storage, 5M rows read/day. Current use is well under.
-- **Domain** — the only unavoidable recurring cost, roughly **US$10–15/year**
-  for a `.com`, or ~US$25–40/year for `.com.sa`. Registrar-dependent; Cloudflare
-  Registrar sells at wholesale cost with free WHOIS privacy.
+- **Domain** — the only unavoidable recurring cost. `arabicwithtahir.com` is
+  registered at Cloudflare Registrar for **US$11.17/year**, which includes
+  WHOIS privacy and DNS at cost.
 - **WhatsApp Cloud API** (optional) — Meta's per-conversation pricing applies
   only if you enable lead notifications. Leave the `WHATSAPP_*` variables unset
   to keep it off entirely.
@@ -218,6 +216,8 @@ the free tier.
 
 ## Before public launch
 
-See `AUDIT.md` for the outstanding items — chiefly: an email address that Tahir
-has confirmed, social profile links, a physical address/hours if he wants them
-shown, real photography, and batch dates.
+See `AUDIT.md` for the outstanding items, and `MIGRATION.md` for the move to
+your own Cloudflare account step by step. Chiefly outstanding: an email address
+Tahir has confirmed, social profile links, a physical address/hours if he wants
+them shown, real photography, and batch dates. The public discovery
+questionnaire has been removed.

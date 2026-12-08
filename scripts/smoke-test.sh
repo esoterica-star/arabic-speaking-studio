@@ -18,13 +18,21 @@ code=$(curl -s -o /dev/null -w '%{http_code}' "$BASE/app.js")
 check "GET /app.js" 200 "$code"
 code=$(curl -s -o /dev/null -w '%{http_code}' "$BASE/assets/hero.jpg")
 check "GET /assets/hero.jpg" 200 "$code"
-# /discovery.html redirects to the clean URL /discovery (static assets behaviour)
+# The public questionnaire was removed before launch and must stay gone.
+# Unknown paths fall back to the home page, so check the content, not just the code.
 code=$(curl -s -o /dev/null -w '%{http_code}' "$BASE/discovery.html")
-check "GET /discovery.html redirects" 307 "$code"
-code=$(curl -sL -o /dev/null -w '%{http_code}' "$BASE/discovery.html")
-check "GET /discovery (followed)" 200 "$code"
+check "public questionnaire redirects away" 307 "$code"
+curl -sL -o /tmp/t_disc "$BASE/discovery.html"
+if grep -q 'Information Form' /tmp/t_disc; then
+  echo "FAIL  questionnaire content is still served"; fail=$((fail+1))
+else
+  echo "PASS  questionnaire content is gone"; pass=$((pass+1))
+fi
 code=$(curl -s -o /dev/null -w '%{http_code}' "$BASE/api/discovery/form")
-check "GET /api/discovery/form" 200 "$code"
+check "discovery form API is gone" 404 "$code"
+code=$(curl -s -o /dev/null -w '%{http_code}' -X POST "$BASE/api/discovery" \
+  -H 'content-type: application/json' -H "origin: $BASE" -d '{"form":"arabic-academy","answers":{}}')
+check "discovery submit API is gone" 404 "$code"
 
 code=$(curl -s -o /dev/null -w '%{http_code}' -X POST "$BASE/api/leads" \
   -H 'content-type: application/json' -H "origin: $BASE" \

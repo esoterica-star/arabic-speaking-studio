@@ -946,95 +946,12 @@ async function handleApi(request, env, url, ctx) {
     return json({ leads: rows.results || [] });
   }
 
-  /* ------------------------------------------------------- discovery form */
+  /* ------------------------------------- discovery archive (internal only) */
+  // The public questionnaire was removed before launch. These routes only
+  // serve the signed-in archive at /admin/discovery for past submissions.
 
-  if (path === "/api/discovery/form" && method === "GET") {
-    const form = DISCOVERY_FORMS[url.searchParams.get("form") || "arabic-academy"];
-    if (!form) return json({ error: "Form not found." }, 404);
-    return json({ form });
-  }
-
-  if (path === "/api/discovery" && method === "POST") {
-    if (!sameOrigin(request)) return json({ error: "Invalid origin." }, 403);
-
-    const raw = await request.text();
-    if (raw.length > DISCOVERY_MAX_BYTES) return json({ error: "Submission is too large." }, 413);
-
-    let body;
-    try {
-      body = JSON.parse(raw);
-    } catch {
-      return json({ error: "Invalid request." }, 400);
-    }
-    if (!body || typeof body !== "object") return json({ error: "Invalid request." }, 400);
-
-    // Spam protection 1: hidden honeypot field. Bots fill it, people cannot.
-    if (cleanText(body.website, 200)) return json({ ok: true, id: null });
-
-    // Spam protection 2: a human cannot complete the form in under 3 seconds.
-    const startedAt = Number(body.startedAt);
-    const elapsed = Number.isFinite(startedAt) ? Date.now() - startedAt : 0;
-    if (elapsed > 0 && elapsed < DISCOVERY_MIN_FILL_MS) {
-      return json({ error: "That was a little too quick — please submit again." }, 400);
-    }
-
-    // Spam protection 3: cap submissions per IP per hour.
-    const ip = request.headers.get("cf-connecting-ip") || "local";
-    const bucket = `discovery:${ip}`;
-    const now = Date.now();
-    const recent = (loginAttempts.get(bucket) || []).filter((t) => now - t < 60 * 60 * 1000);
-    if (recent.length >= 6) {
-      return json({ error: "Too many submissions from this connection. Please try again later." }, 429);
-    }
-
-    const formId = cleanText(body.form, 60) || "arabic-academy";
-    const form = DISCOVERY_FORMS[formId];
-    if (!form) return json({ error: "Form not found." }, 404);
-
-    const checked = validateAnswers(form, body.answers);
-    if (!checked.ok) {
-      return json({ error: "Please check the highlighted fields.", fields: checked.errors }, 400);
-    }
-
-    const database = await db(env);
-    if (!database) return json({ error: "Submissions are not available right now." }, 503);
-
-    recent.push(now);
-    loginAttempts.set(bucket, recent);
-
-    const summary = discoverySummary(form, checked.answers);
-    const id = randomHex(16);
-    const submittedAt = new Date().toISOString();
-
-    await database
-      .prepare(
-        `INSERT INTO discovery_submissions
-           (id, form_id, form_title, client_name, email, phone, answers, submitted_at, status)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'new')`
-      )
-      .bind(
-        id,
-        formId,
-        form.title,
-        summary.clientName.slice(0, 120),
-        summary.email.slice(0, 200),
-        summary.phone.slice(0, 60),
-        JSON.stringify(checked.answers),
-        submittedAt
-      )
-      .run();
-
-    // Notify the owner on WhatsApp (non-blocking; never fails the submission).
-    const dashboardOrigin = new URL(request.url).origin;
-    const notifyPromise = sendWhatsAppNotification(env, {
-      clientName: summary.clientName,
-      formTitle: form.title,
-      reference: id.slice(0, 8).toUpperCase(),
-      dashboardUrl: `${dashboardOrigin}/admin/discovery`,
-    }).catch((err) => console.error("WhatsApp notify threw:", err && err.message ? err.message : err));
-    if (ctx && typeof ctx.waitUntil === "function") ctx.waitUntil(notifyPromise);
-
-    return json({ ok: true, id, submittedAt, clientName: summary.clientName }, 201);
+  if (path === "/api/discovery/form" || (path === "/api/discovery" && method === "POST")) {
+    return json({ error: "Not found." }, 404);
   }
 
   if (path === "/api/discovery/admin/list" && method === "GET") {
