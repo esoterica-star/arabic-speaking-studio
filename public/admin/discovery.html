@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Client briefs — Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --navy: #0a2b45;
+        --teal: #0f8a86;
+        --teal-dark: #0c6f6c;
+        --teal-soft: #e7f4f3;
+        --ink: #12232e;
+        --muted: #5f7178;
+        --line: #e3e9ec;
+        --paper: #f6f9fa;
+        --danger: #b3261e;
+        --sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        --serif: "Playfair Display", Georgia, serif;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: var(--sans); color: var(--ink); background: var(--paper); line-height: 1.55; }
+      h1, h2, h3 { margin: 0 0 0.35em; line-height: 1.2; letter-spacing: -0.015em; }
+      button, input { font: inherit; }
+
+      /* login */
+      .gate { min-height: 100vh; display: grid; place-items: center; padding: 1.5rem; }
+      .gate-card {
+        width: min(400px, 100%); background: #fff; border: 1px solid var(--line);
+        border-radius: 16px; padding: 2rem; box-shadow: 0 24px 50px -38px rgba(10, 43, 69, 0.6);
+      }
+      .gate-card h1 { font-family: var(--serif); font-size: 1.6rem; }
+      .gate-card p { color: var(--muted); font-size: 0.9rem; margin-top: 0; }
+      label { display: block; font-size: 0.85rem; font-weight: 600; margin: 1rem 0 0.35rem; }
+      input[type="password"], input[type="search"] {
+        width: 100%; padding: 0.68rem 0.8rem; border: 1px solid #d5e0e4; border-radius: 10px;
+        background: #fbfdfd; font-size: 0.95rem;
+      }
+      input:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px rgba(15, 138, 134, 0.14); }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+        border: 1px solid transparent; border-radius: 10px; padding: 0.66rem 1.1rem;
+        font-size: 0.88rem; font-weight: 700; cursor: pointer; background: #fff; color: var(--ink);
+      }
+      .btn-primary { background: var(--teal); color: #fff; }
+      .btn-primary:hover { background: var(--teal-dark); }
+      .btn-ghost { border-color: #cfdde1; }
+      .btn-ghost:hover { border-color: var(--teal); color: var(--teal-dark); }
+      .btn-danger { color: var(--danger); border-color: #f0cfcb; }
+      .btn-block { width: 100%; margin-top: 1.1rem; }
+      .btn[disabled] { opacity: 0.6; cursor: progress; }
+      .msg { font-size: 0.85rem; color: var(--danger); margin-top: 0.75rem; min-height: 1.2em; }
+
+      /* shell */
+      .app { display: none; min-height: 100vh; }
+      .app.show { display: grid; grid-template-columns: 320px 1fr; }
+      .bar-top {
+        grid-column: 1 / -1; background: var(--navy); color: #fff;
+        display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+        padding: 0.75rem 1.25rem;
+      }
+      .bar-top strong { font-size: 0.95rem; letter-spacing: 0.01em; }
+      .bar-top .who { font-size: 0.78rem; color: #a9c6cb; }
+      .bar-top .tools { display: flex; gap: 0.5rem; }
+
+      aside {
+        background: #fff; border-right: 1px solid var(--line);
+        display: flex; flex-direction: column; min-height: 0; max-height: calc(100vh - 52px);
+      }
+      .aside-head { padding: 0.9rem 1rem; border-bottom: 1px solid var(--line); }
+      .aside-head h2 { font-size: 0.75rem; letter-spacing: 0.13em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.6rem; }
+      .list { overflow-y: auto; flex: 1; }
+      .row {
+        display: block; width: 100%; text-align: left; background: none; border: 0;
+        border-bottom: 1px solid #f0f4f5; padding: 0.8rem 1rem; cursor: pointer;
+      }
+      .row:hover { background: #f8fbfb; }
+      .row.active { background: var(--teal-soft); box-shadow: inset 3px 0 0 var(--teal); }
+      .row .name { font-weight: 700; font-size: 0.9rem; display: flex; justify-content: space-between; gap: 0.5rem; }
+      .row .sub { font-size: 0.78rem; color: var(--muted); }
+      .pill { font-size: 0.66rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.12rem 0.42rem; border-radius: 99px; white-space: nowrap; }
+      .pill.new { background: #fdf0d2; color: #8a6100; }
+      .pill.in-progress { background: #e3eefb; color: #1f5a94; }
+      .pill.done { background: #e2f3e9; color: #1d6b3d; }
+      .list-empty { padding: 1.2rem 1rem; font-size: 0.86rem; color: var(--muted); }
+
+      /* detail */
+      .detail { padding: 1.5rem clamp(1rem, 2.6vw, 2rem) 3rem; overflow-y: auto; max-height: calc(100vh - 52px); }
+      .placeholder {
+        border: 1px dashed #cfdde1; border-radius: 14px; padding: 3rem 1.5rem;
+        text-align: center; color: var(--muted); font-size: 0.92rem; background: #fff;
+      }
+      .detail-head {
+        display: flex; flex-wrap: wrap; gap: 0.8rem 1rem; align-items: flex-start;
+        justify-content: space-between; margin-bottom: 1.2rem;
+      }
+      .detail-head h1 { font-family: var(--serif); font-size: clamp(1.4rem, 2.6vw, 1.9rem); }
+      .detail-head .meta { font-size: 0.83rem; color: var(--muted); }
+      .detail-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+
+      .brief {
+        background: #fff; border: 1px solid var(--line); border-radius: 14px;
+        padding: clamp(1.1rem, 2.4vw, 1.9rem); box-shadow: 0 18px 40px -36px rgba(10, 43, 69, 0.55);
+      }
+      .brief-top { border-bottom: 2px solid var(--teal-soft); padding-bottom: 0.9rem; margin-bottom: 1.2rem; }
+      .brief-top .kicker { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--teal-dark); font-weight: 800; }
+      .brief-top h2 { font-family: var(--serif); font-size: 1.45rem; margin: 0.2rem 0 0.15rem; }
+      .brief-top p { margin: 0; font-size: 0.83rem; color: var(--muted); }
+
+      .brief section { margin-bottom: 1.5rem; }
+      .brief section:last-child { margin-bottom: 0; }
+      .brief h3 {
+        font-size: 0.76rem; letter-spacing: 0.12em; text-transform: uppercase;
+        color: var(--teal-dark); border-bottom: 1px solid var(--line); padding-bottom: 0.4rem; margin-bottom: 0.7rem;
+      }
+      .qa { display: grid; grid-template-columns: minmax(150px, 34%) 1fr; gap: 0.3rem 1rem; padding: 0.4rem 0; }
+      .qa + .qa { border-top: 1px dotted #edf2f3; }
+      .qa .q { font-size: 0.84rem; font-weight: 600; color: #33474f; }
+      .qa .a { font-size: 0.9rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+      .qa .a.blank { color: #a4b3b8; font-style: italic; }
+      .programme {
+        border: 1px solid var(--line); border-radius: 10px; padding: 0.7rem 0.9rem; margin-bottom: 0.7rem; background: #fbfdfd;
+      }
+      .programme .ptitle { font-weight: 700; font-size: 0.95rem; margin-bottom: 0.35rem; }
+      .programme .qa { grid-template-columns: minmax(140px, 30%) 1fr; padding: 0.22rem 0; }
+      .missing { font-size: 0.84rem; color: var(--muted); font-style: italic; }
+
+      /* print: only the brief, no app chrome */
+      @media print {
+        body { background: #fff; }
+        .bar-top, aside, .detail-head .detail-actions, .placeholder, .note-print { display: none !important; }
+        .app.show { display: block !important; }
+        .detail { max-height: none; overflow: visible; padding: 0; }
+        .brief { border: 0; box-shadow: none; padding: 0; }
+        .brief-top { border-bottom: 2px solid #ddd; }
+        .qa { break-inside: avoid; }
+        .programme { break-inside: avoid; }
+        @page { margin: 16mm; }
+      }
+
+      @media (max-width: 860px) {
+        .app.show { grid-template-columns: 1fr; }
+        aside { max-height: none; border-right: 0; border-bottom: 1px solid var(--line); }
+        .list { max-height: 42vh; }
+        .detail { max-height: none; }
+        .qa { grid-template-columns: 1fr; gap: 0.1rem; }
+        .qa .q { color: var(--muted); font-size: 0.78rem; }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- gate --------------------------------------------------------------- -->
+    <div class="gate" id="gate">
+      <div class="gate-card">
+        <h1>Client briefs</h1>
+        <p>Private dashboard — sign in with your admin password.</p>
+        <form id="loginForm">
+          <label for="password">Password</label>
+          <input type="password" id="password" autocomplete="current-password" required />
+          <button class="btn btn-primary btn-block" type="submit" id="loginBtn">Sign in</button>
+          <p class="msg" id="loginMsg" role="alert"></p>
+        </form>
+      </div>
+    </div>
+
+    <!-- app ---------------------------------------------------------------- -->
+    <div class="app" id="app">
+      <div class="bar-top">
+        <div>
+          <strong>Client briefs</strong>
+          <div class="who" id="countLabel">Loading…</div>
+        </div>
+        <div class="tools">
+          <button class="btn btn-ghost" type="button" id="refreshBtn">Refresh</button>
+          <button class="btn btn-ghost" type="button" id="logoutBtn">Sign out</button>
+        </div>
+      </div>
+
+      <aside>
+        <div class="aside-head">
+          <h2>Submissions</h2>
+          <input type="search" id="search" placeholder="Search name or email…" aria-label="Search submissions" />
+        </div>
+        <div class="list" id="list"></div>
+      </aside>
+
+      <div class="detail" id="detail">
+        <div class="placeholder" id="placeholder">Select a submission to read the client brief.</div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        const gate = document.getElementById("gate");
+        const app = document.getElementById("app");
+        const listEl = document.getElementById("list");
+        const detailEl = document.getElementById("detail");
+        const searchEl = document.getElementById("search");
+        const countLabel = document.getElementById("countLabel");
+
+        let submissions = [];
+        let current = null;
+        let currentForm = null;
+
+        const esc = (s) =>
+          String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+        const fmtDate = (iso) => {
+          if (!iso) return "—";
+          const d = new Date(iso);
+          if (Number.isNaN(d.getTime())) return iso;
+          return d.toLocaleString(undefined, {
+            day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit",
+          });
+        };
+
+        async function api(url, options) {
+          const res = await fetch(url, Object.assign({ credentials: "same-origin" }, options || {}));
+          const data = await res.json().catch(() => ({}));
+          if (res.status === 401) {
+            showGate();
+            throw new Error("Not signed in");
+          }
+          if (!res.ok) throw new Error(data.error || "Request failed");
+          return data;
+        }
+
+        function showGate() {
+          gate.style.display = "grid";
+          app.classList.remove("show");
+        }
+        function showApp() {
+          gate.style.display = "none";
+          app.classList.add("show");
+        }
+
+        /* ------------------------------------------------------------ login */
+        document.getElementById("loginForm").addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const btn = document.getElementById("loginBtn");
+          const msg = document.getElementById("loginMsg");
+          msg.textContent = "";
+          btn.disabled = true;
+          try {
+            const res = await fetch("/api/login", {
+              method: "POST",
+              headers: { "content-type": "application/json" },
+              body: JSON.stringify({ password: document.getElementById("password").value }),
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) throw new Error(data.error || "Sign in failed.");
+            document.getElementById("password").value = "";
+            showApp();
+            loadList();
+          } catch (err) {
+            msg.textContent = err.message;
+          } finally {
+            btn.disabled = false;
+          }
+        });
+
+        document.getElementById("logoutBtn").addEventListener("click", async () => {
+          await fetch("/api/logout", { method: "POST", credentials: "same-origin" });
+          current = null;
+          showGate();
+        });
+
+        document.getElementById("refreshBtn").addEventListener("click", () => loadList(true));
+
+        /* ------------------------------------------------------------- list */
+        async function loadList(keepSelection) {
+          try {
+            const data = await api("/api/discovery/admin/list");
+            submissions = data.submissions || [];
+            renderList();
+            if (keepSelection && current) {
+              const match = submissions.find((s) => s.id === current.id);
+              if (match) openItem(match.id);
+            }
+          } catch (err) {
+            if (err.message !== "Not signed in") countLabel.textContent = "Could not load submissions.";
+          }
+        }
+
+        function renderList() {
+          const term = searchEl.value.trim().toLowerCase();
+          const rows = submissions.filter((s) => {
+            if (!term) return true;
+            return (
+              (s.client_name || "").toLowerCase().includes(term) ||
+              (s.email || "").toLowerCase().includes(term) ||
+              (s.phone || "").toLowerCase().includes(term)
+            );
+          });
+
+          countLabel.textContent = submissions.length
+            ? `${submissions.length} submission${submissions.length === 1 ? "" : "s"}${term ? ` · ${rows.length} shown` : ""}`
+            : "No submissions yet";
+
+          if (!rows.length) {
+            listEl.innerHTML = `<div class="list-empty">${submissions.length ? "No match for that search." : "Send the form link to a client — their brief will appear here."}</div>`;
+            return;
+          }
+
+          listEl.innerHTML = rows
+            .map(
+              (s) => `
+              <button class="row${current && current.id === s.id ? " active" : ""}" data-id="${esc(s.id)}">
+                <span class="name">${esc(s.client_name || "Unnamed client")}
+                  <span class="pill ${esc(s.status || "new")}">${esc((s.status || "new").replace("-", " "))}</span>
+                </span>
+                <span class="sub">${esc(fmtDate(s.submitted_at))}</span>
+              </button>`
+            )
+            .join("");
+
+          listEl.querySelectorAll(".row").forEach((btn) => {
+            btn.addEventListener("click", () => openItem(btn.getAttribute("data-id")));
+          });
+        }
+
+        searchEl.addEventListener("input", renderList);
+
+        /* ----------------------------------------------------------- detail */
+        async function openItem(id) {
+          let data;
+          try {
+            data = await api("/api/discovery/admin/item?id=" + encodeURIComponent(id));
+          } catch (err) {
+            if (err.message !== "Not signed in") {
+              detailEl.innerHTML = `<div class="placeholder">Could not open this brief: ${esc(err.message)}</div>`;
+            }
+            return;
+          }
+          current = data.submission;
+          currentForm = data.form;
+          renderBrief();
+          renderList();
+        }
+
+        function answerText(value) {
+          return value && String(value).trim() ? String(value) : "";
+        }
+
+        function qaRow(question, value) {
+          const text = answerText(value);
+          return `<div class="qa"><div class="q">${esc(question.label)}</div><div class="a${text ? "" : " blank"}">${
+            text ? esc(text) : "Not answered"
+          }</div></div>`;
+        }
+
+        function renderBrief() {
+          const s = current;
+          const form = currentForm;
+          if (!s || !form) return;
+
+          const answers = s.answers || {};
+          const sectionsHtml = form.sections
+            .map((section) => {
+              let body = "";
+              if (section.repeat) {
+                const rows = Array.isArray(answers[section.id]) ? answers[section.id] : [];
+                if (!rows.length) {
+                  body = `<p class="missing">No programmes listed.</p>`;
+                } else {
+                  body = rows
+                    .map((row, i) => {
+                      const name = answerText(row.name) || `Programme ${i + 1}`;
+                      const fields = section.repeat.fields.filter((f) => f.id !== "name");
+                      return `<div class="programme"><div class="ptitle">${esc(name)}</div>${fields
+                        .map((f) => qaRow(f, row[f.id]))
+                        .join("")}</div>`;
+                    })
+                    .join("");
+                }
+              } else {
+                const bag = answers[section.id] || {};
+                body = section.questions.map((q) => qaRow(q, bag[q.id])).join("");
+              }
+              return `<section><h3>${esc(section.title)}</h3>${body}</section>`;
+            })
+            .join("");
+
+          detailEl.innerHTML = `
+            <div class="detail-head">
+              <div>
+                <h1>${esc(s.clientName || "Unnamed client")}</h1>
+                <div class="meta">${esc(s.email || "no email")}${s.phone ? " · " + esc(s.phone) : ""} · submitted ${esc(fmtDate(s.submittedAt))}</div>
+              </div>
+              <div class="detail-actions">
+                <button class="btn btn-ghost" type="button" id="printBtn">Print / Save as PDF</button>
+                <button class="btn btn-ghost" type="button" id="statusBtn">Mark as ${s.status === "done" ? "new" : s.status === "new" ? "in progress" : "done"}</button>
+                <button class="btn btn-danger" type="button" id="deleteBtn">Delete</button>
+              </div>
+            </div>
+            <div class="brief">
+              <div class="brief-top">
+                <div class="kicker">Client brief</div>
+                <h2>${esc(s.clientName || "Unnamed client")}</h2>
+                <p>${esc(s.formTitle || form.title)} · Received ${esc(fmtDate(s.submittedAt))} · Reference ${esc(s.id.slice(0, 8).toUpperCase())}</p>
+              </div>
+              ${sectionsHtml}
+            </div>
+            <p class="note-print" style="font-size:0.78rem;color:var(--muted);margin-top:1rem">
+              Print / Save as PDF opens your browser's print dialog — choose “Save as PDF” as the destination.
+            </p>`;
+
+          document.getElementById("printBtn").addEventListener("click", () => window.print());
+
+          document.getElementById("statusBtn").addEventListener("click", async () => {
+            const next = s.status === "done" ? "new" : s.status === "new" ? "in-progress" : "done";
+            await api("/api/discovery/admin/status", {
+              method: "POST",
+              headers: { "content-type": "application/json" },
+              body: JSON.stringify({ id: s.id, status: next }),
+            });
+            s.status = next;
+            loadList(true);
+            renderBrief();
+          });
+
+          document.getElementById("deleteBtn").addEventListener("click", async () => {
+            if (!confirm("Delete this submission permanently? This cannot be undone.")) return;
+            await api("/api/discovery/admin/item?id=" + encodeURIComponent(s.id), { method: "DELETE" });
+            current = null;
+            detailEl.innerHTML = '<div class="placeholder">Submission deleted. Select another brief, or send the form to a new client.</div>';
+            loadList();
+          });
+        }
+
+        /* ------------------------------------------------------------- boot */
+        (async function boot() {
+          try {
+            const res = await fetch("/api/session", { credentials: "same-origin" });
+            const data = await res.json().catch(() => ({}));
+            if (data.authed) {
+              showApp();
+              loadList();
+            } else {
+              showGate();
+            }
+          } catch {
+            showGate();
+          }
+        })();
+      })();
+    </script>
+  </body>
+</html>

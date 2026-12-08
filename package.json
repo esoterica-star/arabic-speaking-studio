@@ -1,0 +1,13 @@
+{
+  "name": "tahir-arabic-studio",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Arabic Speaking Studio with Tahir — site with password-protected live editor",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.42.0"
+  }
+}

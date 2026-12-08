@@ -1,0 +1,13 @@
+node_modules/
+.wrangler/
+.dev.vars
+.env
+.env.*
+!.env.example
+.cloud-attachments/
+screenshot*.png
+
+# local artefacts
+shots/
+.freebuff/
+*.log

@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Arabic Speaking Studio with Tahir Abdul Hameed — Spoken Saudi Arabic</title>
+    <meta
+      name="description"
+      content="Online spoken Saudi Arabic lessons with Tahir Abdul Hameed — one-to-one sessions and a three-month fluency programme for Urdu and Hindi speakers."
+    />
+    <link rel="icon" href="/assets/logo.webp" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Cairo:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css?v=11" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <a class="brand" href="#top">
+          <img id="brandLogo" class="brand-logo" src="/assets/logo.webp" alt="" />
+          <span class="brand-text">
+            <span id="brandName" class="brand-name">Arabic Speaking Studio</span>
+            <span id="brandSub" class="brand-sub">with Tahir</span>
+          </span>
+        </a>
+
+        <div class="top-actions">
+          <a id="topPhone" class="top-phone" href="#contact" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.2 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.2 1.1l-2.2 2.2z"/></svg>
+            <span id="topPhoneText"></span>
+          </a>
+          <a class="btn btn-primary btn-sm" href="#trial">Book a session</a>
+          <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+
+      <nav class="nav" id="nav">
+        <div class="wrap nav-inner">
+          <a href="#top">Home</a>
+          <a href="#about">About Tahir</a>
+          <a href="#packages">Courses</a>
+          <a href="#batches" id="navBatches">Live batches</a>
+          <a href="#countries">Your country</a>
+          <a href="#blog" id="navBlog">Blog</a>
+          <a href="#faq">FAQ</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <!-- hero ------------------------------------------------------------- -->
+      <section class="hero" id="top">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow" id="heroEyebrow"></p>
+            <h1 class="hero-title">
+              <span id="heroT1"></span>
+              <span class="hl" id="heroH1"></span>
+              <span class="hl" id="heroH2"></span>
+              <span id="heroT2"></span>
+            </h1>
+            <p class="hero-text" id="heroText"></p>
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="#trial" id="heroCta1"></a>
+              <a class="btn btn-ghost" href="#packages" id="heroCta2"></a>
+            </div>
+          </div>
+
+          <div class="hero-media">
+            <span class="hero-blob" aria-hidden="true"></span>
+            <img id="heroImage" class="hero-image" src="/assets/hero.jpg" alt="" />
+            <form class="trial-card" id="trial" novalidate>
+              <h2 id="trialTitle">Book a session</h2>
+              <label class="sr-only" for="leadName">Full name</label>
+              <input id="leadName" name="name" type="text" placeholder="Full Name" autocomplete="name" required />
+              <label class="sr-only" for="leadEmail">Email address</label>
+              <input id="leadEmail" name="email" type="email" placeholder="Email Address" autocomplete="email" required />
+              <label class="sr-only" for="leadPhone">WhatsApp number</label>
+              <input id="leadPhone" name="phone" type="tel" placeholder="WhatsApp Number" autocomplete="tel" required />
+              <button class="btn btn-gold" type="submit" id="trialButton">Submit</button>
+              <p class="trial-note" id="trialNote"></p>
+              <p class="trial-status" id="trialStatus" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- features --------------------------------------------------------- -->
+      <section class="features" id="about">
+        <div class="wrap features-grid" id="featuresList"></div>
+      </section>
+
+      <!-- batches ---------------------------------------------------------- -->
+      <section class="section" id="batches">
+        <div class="wrap">
+          <div class="section-head center">
+            <p class="eyebrow" id="batchesEyebrow"></p>
+            <h2><span id="batchesT1"></span> <span class="hl" id="batchesH1"></span></h2>
+          </div>
+          <div class="batch-grid" id="batchesList"></div>
+        </div>
+      </section>
+
+      <!-- packages --------------------------------------------------------- -->
+      <section class="section section-cream" id="packages">
+        <div class="wrap">
+          <div class="section-head row">
+            <div>
+              <p class="eyebrow" id="packagesEyebrow"></p>
+              <h2><span id="packagesT1"></span> <span class="hl" id="packagesH1"></span></h2>
+            </div>
+            <a class="btn btn-outline btn-sm" href="#batches" id="packagesAll"></a>
+          </div>
+          <div class="package-grid" id="packagesList"></div>
+        </div>
+      </section>
+
+      <!-- countries -------------------------------------------------------- -->
+      <section class="section" id="countries">
+        <div class="wrap">
+          <div class="section-head center">
+            <p class="eyebrow" id="countriesEyebrow"></p>
+            <h2><span id="countriesT1"></span> <span class="hl" id="countriesH1"></span></h2>
+          </div>
+          <div class="country-grid" id="countriesList"></div>
+        </div>
+      </section>
+
+      <!-- stats ------------------------------------------------------------ -->
+      <section class="section section-tight" id="stats">
+        <div class="wrap stats-grid" id="statsList"></div>
+      </section>
+
+      <!-- faq -------------------------------------------------------------- -->
+      <section class="section" id="faq">
+        <div class="wrap faq-grid">
+          <div class="faq-copy">
+            <p class="eyebrow" id="faqEyebrow"></p>
+            <h2 id="faqTitle"></h2>
+            <p class="section-sub" id="faqSubtitle"></p>
+            <div class="faq-list" id="faqList"></div>
+          </div>
+          <div class="faq-media">
+            <div class="faq-circle">
+              <img id="faqImage" src="/assets/logo.webp" alt="" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- blog ------------------------------------------------------------- -->
+      <section class="section" id="blog">
+        <div class="wrap">
+          <div class="section-head row">
+            <h2><span class="hl" id="postsT1"></span> <span id="postsT2"></span></h2>
+            <a class="link-arrow" href="#blog" id="postsLink"></a>
+          </div>
+          <div class="post-grid" id="postsList"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- footer ------------------------------------------------------------- -->
+    <footer class="footer" id="contact">
+      <div class="wrap footer-grid">
+        <div>
+          <h3>Get in touch</h3>
+          <ul class="footer-contact">
+            <li id="rowPhone">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.2 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.2 1.1l-2.2 2.2z"/></svg>
+              <span
+                >WhatsApp<br /><a
+                  id="footerPhone"
+                  href="#contact"
+                  target="_blank"
+                  rel="noopener"
+                ></a></span
+              >
+            </li>
+            <li id="rowAddress">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+              <span>Address<br /><a id="footerAddress" href="#"></a></span>
+            </li>
+            <li id="rowEmail">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3V5zm2 2v.4l7 4.6 7-4.6V7H5zm0 2.9V17h14V9.9l-7 4.6-7-4.6z"/></svg>
+              <span>Email<br /><a id="footerEmail" href="mailto:"></a></span>
+            </li>
+            <li id="rowHours">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 10.6V6h-2v7.4l5 3 1-1.8-4-2z"/></svg>
+              <span>Teaching hours<br /><span id="footerHours"></span></span>
+            </li>
+          </ul>
+        </div>
+
+        <div id="footerInfoCol">
+          <h3>Studio info</h3>
+          <p class="footer-note" id="footerNote"></p>
+        </div>
+
+        <div id="footerSocialCol">
+          <h3>Follow us</h3>
+          <ul class="footer-social" id="footerSocial"></ul>
+        </div>
+      </div>
+
+      <div class="footer-bar">
+        <div class="wrap footer-bar-inner">
+          <p id="footerCopyright"></p>
+          <div class="footer-bar-actions">
+            <span class="lang-pill" id="footerTagline"></span>
+            <button class="admin-link" id="adminOpen" type="button">Admin</button>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- floating actions --------------------------------------------------- -->
+    <div class="floaters">
+      <a class="float-trial" href="#contact">Book a session</a>
+      <a class="float-wa" id="whatsappLink" href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.2 14.8l-.5-.3-2.3.7.7-2.2-.3-.5A8 8 0 0 1 12 4zm-2.6 4c-.2 0-.5.1-.7.3-.3.3-.9.9-.9 2s.8 2.3 1 2.5c.1.2 1.6 2.6 4 3.5 2 .8 2.4.7 2.8.7.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.4-.3l-1.6-.8c-.2-.1-.4-.1-.6.1l-.7.9c-.1.2-.3.2-.5.1-.3-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.2-.2 0-.4.1-.5l.4-.5c.1-.2.2-.3.2-.5.1-.2 0-.3 0-.4l-.7-1.6c-.2-.4-.4-.4-.6-.4h-.5z"/></svg>
+      </a>
+    </div>
+
+    <!-- update toast -------------------------------------------------------- -->
+    <div class="toast" id="updateToast" role="status" aria-live="polite">
+      <span>This site just got updated. Refreshing…</span>
+      <button type="button" id="refreshNow">Refresh now</button>
+    </div>
+
+    <!-- admin panel --------------------------------------------------------- -->
+    <aside class="admin-panel" id="adminPanel" aria-hidden="true" aria-label="Edit site">
+      <div class="admin-head">
+        <div>
+          <strong>Site editor</strong>
+          <span class="admin-sub" id="adminStatus">Password required</span>
+        </div>
+        <button class="admin-close" id="adminClose" type="button" aria-label="Close editor">×</button>
+      </div>
+      <div class="admin-body" id="adminBody"></div>
+    </aside>
+    <div class="admin-scrim" id="adminScrim" hidden></div>
+
+    <script src="/app.js?v=11" defer></script>
+  </body>
+</html>

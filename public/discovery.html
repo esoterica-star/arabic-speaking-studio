@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Client Discovery Form — Website Design</title>
+    <meta name="description" content="A short discovery form so your website is built around your business." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --navy: #0a2b45;
+        --navy-deep: #062033;
+        --teal: #0f8a86;
+        --teal-dark: #0c6f6c;
+        --teal-soft: #e7f4f3;
+        --gold: #f0b429;
+        --ink: #12232e;
+        --muted: #5f7178;
+        --line: #e3e9ec;
+        --paper: #f6f9fa;
+        --card: #ffffff;
+        --danger: #b3261e;
+        --radius: 16px;
+        --sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        --serif: "Playfair Display", Georgia, serif;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      .sr-only {
+        position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+        overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+      }
+      body {
+        margin: 0;
+        font-family: var(--sans);
+        color: var(--ink);
+        background: var(--paper);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1, h2, h3 { margin: 0 0 0.4em; line-height: 1.18; letter-spacing: -0.02em; }
+      a { color: var(--teal-dark); }
+      .wrap { width: min(860px, 92vw); margin-inline: auto; }
+
+      /* header */
+      .top {
+        background: linear-gradient(160deg, var(--navy) 0%, var(--navy-deep) 60%, #0b3d47 100%);
+        color: #fff;
+        padding: 2.6rem 0 3.4rem;
+        position: relative;
+        overflow: hidden;
+      }
+      .top::after {
+        content: "";
+        position: absolute;
+        inset: auto -60px -120px auto;
+        width: 320px; height: 320px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(240, 180, 41, 0.24), transparent 65%);
+      }
+      .brandline {
+        display: flex; align-items: center; gap: 0.6rem;
+        font-size: 0.78rem; font-weight: 700; letter-spacing: 0.16em;
+        text-transform: uppercase; color: #9fd7d4; margin-bottom: 1rem;
+      }
+      .brandline .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
+      .top h1 {
+        font-family: var(--serif);
+        font-weight: 700;
+        font-size: clamp(1.85rem, 4.4vw, 2.9rem);
+        margin-bottom: 0.6rem;
+        max-width: 22ch;
+      }
+      .top p.lead { color: #d6e6ea; max-width: 62ch; margin: 0; font-size: 1.02rem; }
+      .top .meta {
+        margin-top: 1.4rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.1rem;
+        font-size: 0.85rem; color: #b9d3d6;
+      }
+      .top .meta span { display: inline-flex; gap: 0.4rem; align-items: center; }
+
+      /* progress */
+      .progress {
+        position: sticky; top: 0; z-index: 20;
+        background: rgba(246, 249, 250, 0.94);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--line);
+      }
+      .progress-inner {
+        display: flex; align-items: center; gap: 1rem;
+        padding: 0.7rem 0; font-size: 0.82rem; color: var(--muted);
+      }
+      .bar { flex: 1; height: 6px; border-radius: 99px; background: #e2e9ec; overflow: hidden; }
+      .bar i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, var(--teal), #23a99f); transition: width 0.25s ease; }
+      .progress b { color: var(--ink); font-weight: 700; }
+
+      /* form */
+      main { padding: 2rem 0 5rem; }
+      .form-head {
+        display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+        gap: 0.4rem 1rem; margin-bottom: 1.2rem;
+      }
+      .legend { font-size: 0.85rem; color: var(--muted); }
+      .legend .req { color: var(--danger); font-weight: 700; }
+
+      section.card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 1.6rem clamp(1.1rem, 3vw, 2rem) 1.8rem;
+        margin-bottom: 1.25rem;
+        box-shadow: 0 16px 34px -30px rgba(10, 43, 69, 0.55);
+        scroll-margin-top: 4.2rem;
+      }
+      .card-head { display: flex; align-items: flex-start; gap: 0.85rem; margin-bottom: 1.1rem; }
+      .num {
+        flex: 0 0 auto; width: 32px; height: 32px; border-radius: 9px;
+        background: var(--teal-soft); color: var(--teal-dark);
+        display: grid; place-items: center; font-weight: 800; font-size: 0.85rem;
+      }
+      .card-head h2 { font-size: 1.16rem; margin: 0; }
+      .card-note { margin: 0.25rem 0 0; font-size: 0.9rem; color: var(--muted); }
+
+      .q { margin-bottom: 1.15rem; }
+      .q:last-child { margin-bottom: 0; }
+      .q > label, .q > .label {
+        display: block; font-weight: 600; font-size: 0.94rem;
+        margin-bottom: 0.4rem; color: var(--ink);
+      }
+      .req { color: var(--danger); font-weight: 700; }
+      .opt { font-weight: 500; color: var(--muted); font-size: 0.82rem; }
+      .help { font-size: 0.83rem; color: var(--muted); margin: 0 0 0.45rem; }
+      input[type="text"], input[type="email"], input[type="tel"], input[type="url"], textarea, select {
+        width: 100%;
+        font: inherit;
+        font-size: 0.95rem;
+        color: var(--ink);
+        background: #fbfdfd;
+        border: 1px solid #d5e0e4;
+        border-radius: 10px;
+        padding: 0.68rem 0.8rem;
+        transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      }
+      textarea { min-height: 96px; resize: vertical; }
+      select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, #7c8f96 50%), linear-gradient(135deg, #7c8f96 50%, transparent 50%); background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; padding-right: 2.2rem; }
+      input:focus, textarea:focus, select:focus {
+        outline: none; border-color: var(--teal);
+        box-shadow: 0 0 0 3px rgba(15, 138, 134, 0.14);
+        background: #fff;
+      }
+      input.invalid, textarea.invalid, select.invalid { border-color: var(--danger); background: #fff8f7; }
+      .err { display: none; color: var(--danger); font-size: 0.82rem; margin-top: 0.3rem; }
+      .err.show { display: block; }
+
+      /* repeatable programmes */
+      .repeat-item {
+        border: 1px dashed #cfdde1; border-radius: 12px;
+        padding: 1rem 1rem 0.4rem; margin-bottom: 0.9rem; background: #fbfdfd;
+      }
+      .repeat-head {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 0.5rem; margin-bottom: 0.8rem;
+      }
+      .repeat-head strong { font-size: 0.86rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--teal-dark); }
+      .link-btn {
+        background: none; border: 0; font: inherit; font-size: 0.82rem;
+        color: var(--danger); cursor: pointer; padding: 0.2rem 0.35rem; border-radius: 6px;
+      }
+      .link-btn:hover { background: #fdecea; }
+      .empty-note { font-size: 0.88rem; color: var(--muted); margin: 0 0 0.8rem; }
+
+      /* buttons */
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+        font: inherit; font-weight: 700; font-size: 0.94rem;
+        border: 1px solid transparent; border-radius: 11px;
+        padding: 0.78rem 1.3rem; cursor: pointer;
+        transition: transform 0.12s ease, background 0.15s ease, box-shadow 0.15s ease;
+      }
+      .btn:active { transform: translateY(1px); }
+      .btn-primary { background: var(--teal); color: #fff; box-shadow: 0 14px 24px -16px rgba(15, 138, 134, 0.85); }
+      .btn-primary:hover { background: var(--teal-dark); }
+      .btn-ghost { background: #fff; border-color: #cfdde1; color: var(--ink); }
+      .btn-ghost:hover { border-color: var(--teal); color: var(--teal-dark); }
+      .btn[disabled] { opacity: 0.6; cursor: progress; }
+
+      .actions {
+        display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+        gap: 0.9rem; background: #fff; border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 1.1rem clamp(1.1rem, 3vw, 2rem);
+      }
+      .actions p { margin: 0; font-size: 0.85rem; color: var(--muted); max-width: 34ch; }
+
+      .form-error {
+        display: none; margin-bottom: 1.2rem; padding: 0.9rem 1rem;
+        border: 1px solid #f2c4bf; background: #fff7f6; color: #8d1d15;
+        border-radius: 12px; font-size: 0.9rem;
+      }
+      .form-error.show { display: block; }
+      .form-error a { color: inherit; font-weight: 700; }
+
+      /* confirmation */
+      .done { display: none; }
+      .done.show { display: block; }
+      .done-card {
+        background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+        padding: clamp(1.6rem, 4vw, 2.6rem); text-align: center;
+        box-shadow: 0 24px 50px -40px rgba(10, 43, 69, 0.6);
+      }
+      .tick {
+        width: 62px; height: 62px; border-radius: 50%; margin: 0 auto 1.1rem;
+        background: var(--teal-soft); color: var(--teal-dark);
+        display: grid; place-items: center;
+      }
+      .done h2 { font-family: var(--serif); font-size: clamp(1.5rem, 3.4vw, 2rem); }
+      .done p { color: var(--muted); max-width: 48ch; margin-inline: auto; }
+      .done-meta {
+        margin: 1.4rem auto 0; max-width: 380px; text-align: left;
+        border: 1px solid var(--line); border-radius: 12px; overflow: hidden; font-size: 0.9rem;
+      }
+      .done-meta div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.6rem 0.9rem; }
+      .done-meta div + div { border-top: 1px solid var(--line); }
+      .done-meta span { color: var(--muted); }
+      .done-meta b { font-weight: 700; text-align: right; }
+
+      footer { padding: 0 0 3rem; font-size: 0.8rem; color: var(--muted); text-align: center; }
+      .honeypot { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; overflow: hidden; }
+
+      @media (max-width: 620px) {
+        .top { padding: 2rem 0 2.4rem; }
+        .progress-inner { font-size: 0.78rem; }
+        section.card { padding: 1.25rem 1.05rem 1.4rem; }
+        .actions { flex-direction: column; align-items: stretch; }
+        .actions .btn { width: 100%; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        * { transition: none !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap">
+        <div class="brandline"><span class="dot"></span> Website design · Client discovery</div>
+        <h1 id="formTitle">Client Discovery Form</h1>
+        <p class="lead" id="formIntro">
+          A few questions so your website is built around your business, not a template.
+        </p>
+        <div class="meta">
+          <span>⏱ Takes about 10–15 minutes</span>
+          <span>✎ You can leave anything blank</span>
+          <span>🔒 Only I can see your answers</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="progress" aria-hidden="true">
+      <div class="wrap progress-inner">
+        <span>Progress</span>
+        <div class="bar"><i id="progressBar"></i></div>
+        <b id="progressText">0%</b>
+      </div>
+    </div>
+
+    <main class="wrap">
+      <div class="form-head">
+        <p class="legend"><span class="req">*</span> Required — everything else is optional</p>
+      </div>
+
+      <div class="form-error" id="formError" role="alert"></div>
+
+      <form id="discoveryForm" novalidate>
+        <div id="sections"></div>
+
+        <!-- spam honeypot: hidden from people, filled by bots -->
+        <div class="honeypot" aria-hidden="true">
+          <label for="website">Website</label>
+          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <div class="actions">
+          <p>Your answers are saved privately and used only to plan and build your website.</p>
+          <button class="btn btn-primary" type="submit" id="submitBtn">Send my answers</button>
+        </div>
+      </form>
+
+      <div class="done" id="done">
+        <div class="done-card">
+          <div class="tick">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h2>Thank you — your answers are with me</h2>
+          <p>
+            I've received your discovery form and I'll read through it before we start. If anything
+            needs clarifying, I'll message you on WhatsApp.
+          </p>
+          <div class="done-meta">
+            <div><span>Reference</span><b id="doneRef">—</b></div>
+            <div><span>Sent</span><b id="doneTime">—</b></div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="wrap">
+      <p>Your answers are private and are never published on the website.</p>
+    </footer>
+
+    <script>
+      (function () {
+        const FORM_ID = new URLSearchParams(location.search).get("form") || "arabic-academy";
+        const startedAt = Date.now();
+        const sectionsEl = document.getElementById("sections");
+        const formEl = document.getElementById("discoveryForm");
+        const errorBox = document.getElementById("formError");
+        const submitBtn = document.getElementById("submitBtn");
+        let formSpec = null;
+
+        const esc = (s) =>
+          String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+        const field = (sectionId, q, itemIndex) => {
+          const id = itemIndex === undefined ? `${sectionId}-${q.id}` : `${sectionId}-${itemIndex}-${q.id}`;
+          const required = q.required ? ' required aria-required="true"' : "";
+          const ph = q.placeholder ? ` placeholder="${esc(q.placeholder)}"` : "";
+          const labelHtml =
+            `<label for="${id}">${esc(q.label)} ${q.required ? '<span class="req" aria-hidden="true">*</span><span class="sr-only">required</span>' : '<span class="opt">(optional)</span>'}</label>`;
+          const help = q.help ? `<p class="help">${esc(q.help)}</p>` : "";
+          let control = "";
+
+          if (q.type === "textarea") {
+            control = `<textarea id="${id}" name="${q.id}" rows="3"${required}${ph}></textarea>`;
+          } else if (q.type === "select") {
+            control =
+              `<select id="${id}" name="${q.id}"${required}>` +
+              `<option value="">— Select —</option>` +
+              q.options.map((o) => `<option value="${esc(o)}">${esc(o)}</option>`).join("") +
+              `</select>`;
+          } else {
+            const type = q.type === "url" ? "url" : q.type === "email" ? "email" : q.type === "tel" ? "tel" : "text";
+            control = `<input type="${type}" id="${id}" name="${q.id}"${required}${ph} autocomplete="${
+              q.type === "email" ? "email" : q.type === "tel" ? "tel" : "off"
+            }" />`;
+          }
+
+          return `<div class="q" data-key="${sectionId}.${q.id}">${labelHtml}${help}${control}<p class="err"></p></div>`;
+        };
+
+        function render() {
+          document.getElementById("formTitle").textContent = formSpec.title;
+          document.getElementById("formIntro").textContent = formSpec.intro;
+          document.title = formSpec.title;
+
+          let n = 0;
+          sectionsEl.innerHTML = formSpec.sections
+            .map((section) => {
+              n += 1;
+              const note = section.note ? `<p class="card-note">${esc(section.note)}</p>` : "";
+              let inner = "";
+
+              if (section.repeat) {
+                inner =
+                  `<div id="repeat-${section.id}" class="repeat-list"></div>` +
+                  `<p class="empty-note" id="empty-${section.id}">No programmes added yet — add one below or skip if it doesn't apply.</p>` +
+                  `<button type="button" class="btn btn-ghost" data-add="${section.id}">+ ${esc(section.repeat.addLabel)}</button>`;
+              } else {
+                inner = section.questions.map((q) => field(section.id, q)).join("");
+              }
+              const footer = section.footer ? `<p class="help" style="margin:1rem 0 0">${esc(section.footer)}</p>` : "";
+
+              return `<section class="card" id="section-${section.id}">
+                <div class="card-head"><span class="num">${n}</span><div><h2>${esc(section.title)}</h2>${note}</div></div>
+                ${inner}${footer}
+              </section>`;
+            })
+            .join("");
+
+          sectionsEl.querySelectorAll("[data-add]").forEach((btn) => {
+            btn.addEventListener("click", () => addRepeatItem(btn.getAttribute("data-add"), true));
+            const section = formSpec.sections.find((s) => s.id === btn.getAttribute("data-add"));
+            if (section && section.repeat) addRepeatItem(section.id, false);
+          });
+        }
+
+        function addRepeatItem(sectionId, focusFirst) {
+          const section = formSpec.sections.find((s) => s.id === sectionId);
+          const list = document.getElementById(`repeat-${sectionId}`);
+          const index = list.children.length;
+          if (index >= 12) return;
+          const wrap = document.createElement("div");
+          wrap.className = "repeat-item";
+          wrap.dataset.index = String(index);
+          wrap.innerHTML =
+            `<div class="repeat-head"><strong>${esc(section.repeat.itemLabel)} ${index + 1}</strong>` +
+            `<button type="button" class="link-btn" data-remove>Remove</button></div>` +
+            section.repeat.fields.map((q) => field(sectionId, q, index)).join("");
+          wrap.querySelector("[data-remove]").addEventListener("click", () => {
+            wrap.remove();
+            renumberRepeats(sectionId, section);
+            updateProgress();
+          });
+          list.appendChild(wrap);
+          document.getElementById(`empty-${sectionId}`).style.display = "none";
+          updateProgress();
+          if (focusFirst) {
+            const first = wrap.querySelector("input, textarea, select");
+            if (first) first.focus();
+          }
+        }
+
+        function renumberRepeats(sectionId, section) {
+          const list = document.getElementById(`repeat-${sectionId}`);
+          [...list.children].forEach((el, i) => {
+            el.dataset.index = String(i);
+            const label = el.querySelector(".repeat-head strong");
+            if (label) label.textContent = `${section.repeat.itemLabel} ${i + 1}`;
+          });
+          if (!list.children.length) {
+            const empty = document.getElementById(`empty-${sectionId}`);
+            if (empty) empty.style.display = "";
+          }
+        }
+
+        function collect() {
+          const answers = {};
+          for (const section of formSpec.sections) {
+            if (section.repeat) {
+              const list = document.getElementById(`repeat-${section.id}`);
+              answers[section.id] = [...list.children].map((item) => {
+                const row = {};
+                for (const q of section.repeat.fields) {
+                  const input = item.querySelector(`[name="${q.id}"]`);
+                  row[q.id] = input ? input.value.trim() : "";
+                }
+                return row;
+              });
+            } else {
+              const bag = {};
+              for (const q of section.questions) {
+                const input = document.getElementById(`${section.id}-${q.id}`);
+                bag[q.id] = input ? input.value.trim() : "";
+              }
+              answers[section.id] = bag;
+            }
+          }
+          return answers;
+        }
+
+        function validEmail(v) {
+          return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+        }
+
+        function checkField(input, question) {
+          const value = input.value.trim();
+          let msg = "";
+          if (question.required && !value) msg = "This field is required.";
+          else if (value && question.type === "email" && !validEmail(value)) msg = "Please enter a valid email address.";
+          else if (value && question.type === "url" && !/^(https?:\/\/)?[^\s/]+\.[^\s]{2,}/i.test(value))
+            msg = "Please enter a full link, e.g. https://instagram.com/yourname";
+          else if (value && question.type === "tel" && value.replace(/\D/g, "").length < 6)
+            msg = "Please include the full number with country code.";
+
+          const holder = input.closest(".q");
+          const err = holder ? holder.querySelector(".err") : null;
+          input.classList.toggle("invalid", Boolean(msg));
+          input.setAttribute("aria-invalid", msg ? "true" : "false");
+          if (err) {
+            err.textContent = msg;
+            err.classList.toggle("show", Boolean(msg));
+          }
+          return !msg;
+        }
+
+        function validateAll() {
+          let firstBad = null;
+          let ok = true;
+          for (const section of formSpec.sections) {
+            if (section.repeat) {
+              const items = [...document.getElementById(`repeat-${section.id}`).children];
+              items.forEach((item) => {
+                // An untouched programme card is optional — only validate rows the
+                // client has actually started filling in.
+                const rowStarted = [...item.querySelectorAll("input, textarea, select")].some((i) => i.value.trim());
+                for (const q of section.repeat.fields) {
+                  const input = item.querySelector(`[name="${q.id}"]`);
+                  if (!input) continue;
+                  if (!rowStarted) {
+                    const holder = input.closest(".q");
+                    const err = holder ? holder.querySelector(".err") : null;
+                    input.classList.remove("invalid");
+                    if (err) err.classList.remove("show");
+                    continue;
+                  }
+                  if (!checkField(input, q)) {
+                    ok = false;
+                    if (!firstBad) firstBad = input;
+                  }
+                }
+              });
+            } else {
+              for (const q of section.questions) {
+                const input = document.getElementById(`${section.id}-${q.id}`);
+                if (!input) continue;
+                if (!checkField(input, q)) {
+                  ok = false;
+                  if (!firstBad) firstBad = input;
+                }
+              }
+            }
+          }
+          return { ok, firstBad };
+        }
+
+        function updateProgress() {
+          let answered = 0;
+          let total = 0;
+          for (const section of formSpec.sections) {
+            if (section.repeat) {
+              total += 1;
+              const items = [...document.getElementById(`repeat-${section.id}`).children];
+              if (items.some((item) => [...item.querySelectorAll("input, textarea, select")].some((i) => i.value.trim())))
+                answered += 1;
+            } else {
+              for (const q of section.questions) {
+                total += 1;
+                const input = document.getElementById(`${section.id}-${q.id}`);
+                if (input && input.value.trim()) answered += 1;
+              }
+            }
+          }
+          const pct = total ? Math.round((answered / total) * 100) : 0;
+          document.getElementById("progressBar").style.width = pct + "%";
+          document.getElementById("progressText").textContent = pct + "%";
+        }
+
+        function showError(message) {
+          errorBox.innerHTML = message;
+          errorBox.classList.add("show");
+          errorBox.scrollIntoView({ block: "center", behavior: "smooth" });
+        }
+
+        formEl.addEventListener("input", updateProgress);
+        formEl.addEventListener("change", updateProgress);
+        formEl.addEventListener("submit", async (event) => {
+          event.preventDefault();
+          errorBox.classList.remove("show");
+
+          const { ok, firstBad } = validateAll();
+          if (!ok) {
+            showError("Please complete the highlighted fields, or clear them if they don't apply.");
+            if (firstBad) firstBad.focus();
+            return;
+          }
+
+          submitBtn.disabled = true;
+          submitBtn.textContent = "Sending…";
+
+          try {
+            const res = await fetch("/api/discovery", {
+              method: "POST",
+              headers: { "content-type": "application/json" },
+              body: JSON.stringify({
+                form: FORM_ID,
+                startedAt,
+                website: document.getElementById("website").value,
+                answers: collect(),
+              }),
+            });
+            const data = await res.json().catch(() => ({}));
+
+            if (!res.ok) {
+              if (data.fields) {
+                for (const [key, message] of Object.entries(data.fields)) {
+                  const holder = document.querySelector(`.q[data-key="${key}"]`);
+                  if (holder) {
+                    const input = holder.querySelector("input, textarea, select");
+                    const err = holder.querySelector(".err");
+                    if (input) input.classList.add("invalid");
+                    if (err) {
+                      err.textContent = message;
+                      err.classList.add("show");
+                    }
+                  }
+                }
+                showError("Some answers need a small fix — the fields are highlighted.");
+              } else {
+                showError(esc(data.error || "Something went wrong. Please try again."));
+              }
+              submitBtn.disabled = false;
+              submitBtn.textContent = "Send my answers";
+              return;
+            }
+
+            formEl.style.display = "none";
+            document.querySelector(".actions").style.display = "none";
+            document.getElementById("done").classList.add("show");
+            document.getElementById("doneRef").textContent = data.id
+              ? "#" + String(data.id).slice(0, 8).toUpperCase()
+              : "Received";
+            document.getElementById("doneTime").textContent = data.submittedAt
+              ? new Date(data.submittedAt).toLocaleString(undefined, {
+                  day: "numeric",
+                  month: "short",
+                  year: "numeric",
+                  hour: "2-digit",
+                  minute: "2-digit",
+                })
+              : "Just now";
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          } catch {
+            showError("We couldn't send your answers — please check your connection and try again.");
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Send my answers";
+          }
+        });
+
+        fetch("/api/discovery/form?form=" + encodeURIComponent(FORM_ID))
+          .then((r) => r.json())
+          .then((data) => {
+            if (!data.form) throw new Error("Form unavailable");
+            formSpec = data.form;
+            render();
+            updateProgress();
+          })
+          .catch(() => {
+            sectionsEl.innerHTML =
+              '<section class="card"><h2>This form is unavailable right now</h2><p class="help">Please message me directly and I\'ll send you a fresh link.</p></section>';
+            submitBtn.disabled = true;
+          });
+      })();
+    </script>
+  </body>
+</html>
