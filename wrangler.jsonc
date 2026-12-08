@@ -7,6 +7,19 @@
     "binding": "ASSETS",
     "run_worker_first": ["/api/*"]
   },
+
+  // Workers free plan: no paid features enabled.
+  "observability": {
+    "enabled": true
+  },
+
+  // The *.workers.dev address stays available alongside the custom domain.
+  "workers_dev": true,
+
+  // Replace database_id with the value printed by
+  //   npx wrangler d1 create tahir-arabic-studio
+  // It must be a real D1 id before `wrangler deploy` will succeed; local
+  // development (`wrangler dev`) uses the database_name and ignores the id.
   "d1_databases": [
     {
       "binding": "DB",

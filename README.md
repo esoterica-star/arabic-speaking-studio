@@ -25,7 +25,12 @@ Workers account with no Freebuff-specific code, SDK, or API.
 | `public/discovery.html` | Public multi-step discovery form |
 | `public/assets/` | `hero.jpg`, `logo.webp` |
 | `wrangler.jsonc` | Deployment config (worker name, assets, D1 binding, compat date) |
-| `deploy.json` | Manifest used by Freebuff Sites (same Worker + assets) |
+| `schema.sql` | D1 schema, runnable with `wrangler d1 execute --file` |
+| `.github/workflows/deploy.yml` | Deploys to Cloudflare on every push to `main` |
+| `scripts/snapshot-content.mjs` | Copies published content into `seed/` for a new database |
+| `seed/content.json`, `seed/content.sql` | Current site content, ready to load into a fresh D1 |
+| `MIGRATION.md` | Step-by-step move off Freebuff: accounts, permissions, DNS, tests |
+| `deploy.json` | Manifest used by Freebuff Sites only; plain `wrangler deploy` ignores it |
 
 ## Requirements
 
@@ -69,6 +74,21 @@ committed template and holds no values.
 
 ## Deploy to your own Cloudflare account
 
+For the full runbook — accounts, API token permissions, DNS records at the
+registrar and the pre-switch test list — see **[MIGRATION.md](MIGRATION.md)**.
+
+### Automatic deployments from GitHub
+
+`.github/workflows/deploy.yml` deploys on every push to `main`. Add two
+repository secrets (Settings → Secrets and variables → Actions):
+
+| Secret | Where it comes from |
+| --- | --- |
+| `CLOUDFLARE_API_TOKEN` | Cloudflare → My Profile → API Tokens (scopes listed in MIGRATION.md) |
+| `CLOUDFLARE_ACCOUNT_ID` | Cloudflare → Workers & Pages → Account ID |
+
+### Manual deploy
+
 ```bash
 npm install
 npx wrangler login
@@ -103,6 +123,19 @@ Cloudflare (free plan is fine):
 3. Cloudflare creates the DNS record and provisions the certificate. This
    usually takes a minute or two; nothing in this repo needs to change, because
    every URL the app produces is derived from the incoming request.
+
+## Testing
+
+```bash
+npm run check     # syntax of worker.js and public/app.js
+npm run smoke     # 16 end-to-end checks against a running `npm run dev`
+```
+
+`scripts/smoke-test.sh` expects the local server on `http://127.0.0.1:8788`. It
+covers page/assets, content API, clean-URL redirects, the discovery form, empty
+and valid bookings, cross-origin rejection, the unsigned 401, editor login and
+that the booking appears in the admin list. It writes to the **local** database
+only.
 
 ## Content editing
 
