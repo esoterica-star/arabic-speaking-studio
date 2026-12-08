@@ -13,7 +13,8 @@
     "db:seed": "wrangler d1 execute tahir-arabic-studio --remote --file=./seed/content.sql",
     "db:backup": "wrangler d1 export tahir-arabic-studio --remote --output backup.sql",
     "export": "node scripts/export-freebuff.mjs",
-    "db:leads": "wrangler d1 execute tahir-arabic-studio --remote --file=./seed/leads.sql"
+    "db:leads": "wrangler d1 execute tahir-arabic-studio --remote --file=./seed/leads.sql",
+    "setup": "node scripts/setup-cloudflare.mjs"
   },
   "devDependencies": {
     "wrangler": "^4.42.0"

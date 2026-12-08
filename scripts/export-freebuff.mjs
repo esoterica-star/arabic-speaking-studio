@@ -26,7 +26,41 @@ async function password() {
   } catch {
     /* no .dev.vars */
   }
-  throw new Error("No admin password available. Set ADMIN_PASSWORD or add it to .dev.vars.");
+  return promptHidden("Password of the OLD site's editor (not echoed): ");
+}
+
+/** Reads a line from the terminal without echoing it. */
+function promptHidden(question) {
+  return new Promise((resolve) => {
+    process.stdout.write(question);
+    const stdin = process.stdin;
+    const wasRaw = typeof stdin.isRaw === "boolean" ? stdin.isRaw : false;
+    stdin.resume();
+    if (stdin.setRawMode) stdin.setRawMode(true);
+    let buf = "";
+    const finish = (value) => {
+      if (stdin.setRawMode) stdin.setRawMode(wasRaw);
+      stdin.pause();
+      stdin.removeListener("data", onData);
+      process.stdout.write("\n");
+      resolve(value.trim());
+    };
+    const onData = (chunk) => {
+      for (const ch of chunk.toString()) {
+        if (ch === "\r" || ch === "\n") return finish(buf);
+        if (ch === "\u0003") {
+          process.stdout.write("\n");
+          process.exit(1);
+        }
+        if (ch === "\u007f" || ch === "\b") {
+          buf = buf.slice(0, -1);
+          continue;
+        }
+        buf += ch;
+      }
+    };
+    stdin.on("data", onData);
+  });
 }
 
 const pw = await password();

@@ -93,41 +93,37 @@ Manager, not a password typed into chat. The first push uploads 2 commits.
 
 **Checkpoint:** both secrets are listed (values are never shown again).
 
-## Step 3 — Create the database and set the password
+## Step 3 — One command: database, tables, deploy, password, content
 
 ```bash
 npm install
-npx wrangler login                 # browser sign-in to your Cloudflare account
-npx wrangler d1 create tahir-arabic-studio
+npm run setup
 ```
 
-Copy the printed `database_id` into `wrangler.jsonc`, replacing
-`00000000-0000-0000-0000-000000000000`.
+`scripts/setup-cloudflare.mjs` does, in order:
 
-Then:
+1. opens the browser once so you can authorise Cloudflare (skip if already signed in)
+2. creates the D1 database `tahir-arabic-studio` if it does not exist
+3. writes its real id into `wrangler.jsonc`
+4. creates the tables from `schema.sql`
+5. deploys the Worker
+6. stores `ADMIN_PASSWORD` as an encrypted Worker secret (you type it at the prompt)
+7. loads the content snapshot from `seed/content.sql`
 
-```bash
-npx wrangler d1 execute tahir-arabic-studio --remote --file=./schema.sql
-npx wrangler secret put ADMIN_PASSWORD      # type the new password at the prompt
-```
+It prints no secrets and enables nothing paid. If you prefer doing it by hand the
+underlying commands are `wrangler login`, `wrangler d1 create`, `wrangler d1
+ execute … --remote --file=./schema.sql`, `wrangler deploy`, `wrangler secret put
+ADMIN_PASSWORD`, `wrangler d1 execute … --remote --file=./seed/content.sql`.
 
 The password is stored as a Worker secret — never in git, never in the workflow,
 never in chat. Use a new one for the new host; the old one stays with the old
 deployment until you retire it.
 
-**Checkpoint:** `npx wrangler d1 list` shows the database; `wrangler secret list`
-shows `ADMIN_PASSWORD`.
+**Checkpoint:** `npx wrangler d1 list` shows the database; `npx wrangler secret
+list` shows `ADMIN_PASSWORD`; `npm run setup` ends by printing the workers.dev
+address.
 
-## Step 4 — First manual deploy
-
-```bash
-npx wrangler deploy
-```
-
-**Checkpoint:** the printed `https://tahir-arabic-studio.<subdomain>.workers.dev`
-loads the site. Content is currently the built-in defaults; step 6 loads Tahir's.
-
-## Step 5 — Verify the automatic pipeline
+## Step 4 — Verify the automatic pipeline
 
 Push a trivial change (or use **Actions → Deploy to Cloudflare Workers → Run
 workflow**). The run installs with bun, syntax-checks, then deploys.
