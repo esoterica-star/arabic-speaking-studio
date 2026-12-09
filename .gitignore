@@ -16,3 +16,4 @@ shots/
 seed/leads.json
 seed/leads.sql
 backup.sql
+admin-password.txt
