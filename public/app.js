@@ -253,6 +253,21 @@ function render(doc) {
   setHidden("blog", !hasPosts);
   setHidden("navBlog", !hasPosts);
 
+  // reviews (heading and form text; the reviews themselves come from the API)
+  const reviews = doc.reviews || {};
+  setText("reviewsEyebrow", reviews.eyebrow);
+  setText("reviewsT1", reviews.title1);
+  setText("reviewsH1", reviews.highlight);
+  setText("reviewsSubtitle", reviews.subtitle);
+  setText("reviewFormTitle", reviews.formTitle);
+  setText("reviewSubmit", reviews.submitLabel || "Post review");
+  setText("reviewFormNote", reviews.formNote);
+  setHidden("reviewsEyebrow", !reviews.eyebrow);
+  setHidden("reviewsT1", !reviews.title1);
+  setHidden("reviewsH1", !reviews.highlight);
+  setHidden("reviewsSubtitle", !reviews.subtitle);
+  setHidden("reviewFormNote", !reviews.formNote);
+
   // footer
   const footer = doc.footer || {};
   setText("footerPhone", brand.phone || brand.whatsapp);
@@ -364,6 +379,125 @@ function bindTrialForm() {
       status.textContent = err.message || "Could not send. Please try again.";
     }
   });
+}
+
+/* ------------------------------------------------------------------ reviews */
+
+function reviewStars(rating) {
+  const n = Math.min(5, Math.max(1, Math.round(Number(rating) || 5)));
+  return "★★★★★".slice(0, n) + "☆☆☆☆☆".slice(0, 5 - n);
+}
+
+function reviewCard(review) {
+  const when = review.created_at ? new Date(review.created_at).toLocaleDateString() : "";
+  const meta = [review.name, review.country, when].filter(Boolean).join(" · ");
+  return `<article class="review-card">
+    <p class="review-stars" aria-label="${Number(review.rating) || 5} out of 5">${reviewStars(review.rating)}</p>
+    <p class="review-text">${esc(review.text)}</p>
+    <p class="review-meta">${esc(meta)}</p>
+  </article>`;
+}
+
+function renderReviews(list) {
+  const box = $("reviewsList");
+  if (!box) return;
+  box.innerHTML = list && list.length
+    ? list.map(reviewCard).join("")
+    : emptyNote("No reviews yet. Be the first to write one.");
+}
+
+async function loadReviews() {
+  try {
+    const res = await fetch("/api/reviews", { cache: "no-store" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const data = await res.json();
+    renderReviews(data.reviews || []);
+  } catch (err) {
+    console.error("Could not load reviews", err);
+    renderReviews([]);
+  }
+}
+
+function bindReviewForm() {
+  const form = $("reviewForm");
+  if (!form) return;
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const status = $("reviewStatus");
+    const name = $("reviewName").value.trim();
+    const text = $("reviewText").value.trim();
+    status.className = "review-status";
+
+    if (name.length < 2) {
+      status.className = "review-status err";
+      status.textContent = "Please enter your name.";
+      $("reviewName").focus();
+      return;
+    }
+    if (text.length < 10) {
+      status.className = "review-status err";
+      status.textContent = "Please write at least a few words about your lessons.";
+      $("reviewText").focus();
+      return;
+    }
+
+    status.textContent = "Sending…";
+    try {
+      const res = await fetch("/api/reviews", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          name,
+          country: $("reviewCountry").value.trim(),
+          rating: Number($("reviewRating").value),
+          text,
+          website: $("reviewWebsite").value,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || "Could not send your review. Please try again.");
+      form.reset();
+      status.className = "review-status ok";
+      status.textContent =
+        (state.doc && state.doc.reviews && state.doc.reviews.thanks) ||
+        "Thank you! Your review is now on this page.";
+      loadReviews();
+    } catch (err) {
+      status.className = "review-status err";
+      status.textContent = err.message || "Could not send your review. Please try again.";
+    }
+  });
+}
+
+async function loadReviewsAdmin() {
+  const box = $("reviewsAdmin");
+  if (!box) return;
+  try {
+    const res = await fetch("/api/reviews/admin/list", { cache: "no-store" });
+    if (!res.ok) throw new Error("Could not load reviews.");
+    const data = await res.json();
+    const list = data.reviews || [];
+    if (!list.length) {
+      box.innerHTML = '<p class="admin-note">No reviews yet.</p>';
+      return;
+    }
+    box.innerHTML = list
+      .map(
+        (r) => `<div class="lead">
+          <strong>${esc(r.name)}${r.country ? " · " + esc(r.country) : ""}</strong>
+          <span>${reviewStars(r.rating)}</span>
+          <span>${esc(r.text)}</span>
+          <span>${esc(new Date(r.created_at).toLocaleString())}${r.hidden ? " · hidden" : ""}</span>
+          <button class="mini" type="button" data-action="hide-review" data-id="${r.id}" data-hidden="${
+          r.hidden ? "0" : "1"
+        }">${r.hidden ? "Show" : "Hide"}</button>
+          <button class="mini danger" type="button" data-action="delete-review" data-id="${r.id}">Delete</button>
+        </div>`
+      )
+      .join("");
+  } catch (err) {
+    box.innerHTML = `<p class="admin-msg err">${esc(err.message)}</p>`;
+  }
 }
 
 /* ------------------------------------------------------------- admin editor */
@@ -558,6 +692,20 @@ const SCHEMA = [
       { k: "link", l: "Link" },
     ],
   },
+  {
+    title: "Reviews section",
+    note: "Students add their own reviews on the page. These fields control the heading and the form text.",
+    fields: [
+      { p: "reviews.eyebrow", l: "Small line above the heading" },
+      { p: "reviews.title1", l: "Heading — plain part" },
+      { p: "reviews.highlight", l: "Heading — gold part" },
+      { p: "reviews.subtitle", l: "Intro line", t: "textarea" },
+      { p: "reviews.formTitle", l: "Review form heading" },
+      { p: "reviews.formNote", l: "Small note under the form" },
+      { p: "reviews.submitLabel", l: "Review button text" },
+      { p: "reviews.thanks", l: "Message shown after a review is sent" },
+    ],
+  },
 ];
 
 function getPath(obj, path) {
@@ -660,6 +808,12 @@ function renderEditor() {
     </details>
 
     <details class="admin-group">
+      <summary>Reviews from students</summary>
+      <p class="admin-note">Reviews appear on the page as soon as a student sends one. Hide or delete any review here.</p>
+      <div id="reviewsAdmin"><p class="admin-note">Loading…</p></div>
+    </details>
+
+    <details class="admin-group">
       <summary>Admin password</summary>
       <div class="field"><label for="pwCurrent">Current password</label>
         <input id="pwCurrent" type="password" autocomplete="current-password" /></div>
@@ -677,6 +831,7 @@ function renderEditor() {
   `;
   $("adminStatus").textContent = "Signed in — edits go live for everyone";
   loadLeads();
+  loadReviewsAdmin();
 }
 
 function renderLogin(configured) {
@@ -865,6 +1020,25 @@ function bindAdmin() {
       return;
     }
 
+    if (action === "delete-review") {
+      if (!confirm("Delete this review?")) return;
+      await fetch("/api/reviews/" + btn.dataset.id, { method: "DELETE" });
+      loadReviewsAdmin();
+      loadReviews();
+      return;
+    }
+
+    if (action === "hide-review") {
+      await fetch("/api/reviews/admin/hide", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ id: Number(btn.dataset.id), hidden: btn.dataset.hidden === "1" }),
+      });
+      loadReviewsAdmin();
+      loadReviews();
+      return;
+    }
+
     if (action === "password") {
       const msg = $("pwMsg");
       msg.className = "admin-msg";
@@ -953,7 +1127,9 @@ $("refreshNow").addEventListener("click", () => location.reload());
 bindMenu();
 bindAnchors();
 bindTrialForm();
+bindReviewForm();
 bindAdmin();
+loadReviews();
 loadSite().then(() => {
   setTimeout(checkVersion, 8000);
   setInterval(checkVersion, 20000);

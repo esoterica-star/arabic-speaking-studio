@@ -333,6 +333,72 @@ p { margin: 0 0 1em; }
 }
 .package .btn { margin-top: auto; width: 100%; }
 
+/* ------------------------------------------------------------------ reviews */
+
+.review-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.3rem; }
+.review-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 1.3rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  box-shadow: 0 14px 34px -32px rgba(10, 43, 69, 0.8);
+}
+.review-stars { margin: 0; color: var(--gold); letter-spacing: 0.14em; font-size: 1rem; line-height: 1; }
+.review-text { margin: 0; color: #2f4750; font-size: 0.93rem; }
+.review-meta { margin: 0; font-size: 0.8rem; font-weight: 600; color: var(--muted); }
+
+.review-form {
+  margin-top: 2rem;
+  background: var(--navy);
+  color: #fff;
+  border-radius: 16px;
+  padding: 1.6rem;
+  box-shadow: 0 22px 44px -30px rgba(6, 32, 51, 0.9);
+}
+.review-form h3 { font-size: 1.1rem; margin-bottom: 1rem; }
+.review-fields { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem; }
+.review-field { display: flex; flex-direction: column; gap: 0.3rem; margin-bottom: 0.8rem; }
+.review-field label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+}
+.review-field input,
+.review-field select,
+.review-field textarea {
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: #fff;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+.review-field textarea { resize: vertical; }
+.review-field input:focus,
+.review-field select:focus,
+.review-field textarea:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+.review-note { font-size: 0.75rem; color: rgba(255, 255, 255, 0.65); margin: 0.6rem 0 0; }
+.review-status { font-size: 0.82rem; font-weight: 600; min-height: 1.2em; margin: 0.5rem 0 0; }
+.review-status.ok { color: #9ae6b4; }
+.review-status.err { color: #ffb3a7; }
+.review-honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+@media (max-width: 900px) {
+  .review-grid { grid-template-columns: repeat(2, 1fr); }
+  .review-fields { grid-template-columns: 1fr; }
+}
+@media (max-width: 620px) {
+  .review-grid { grid-template-columns: 1fr; }
+  .review-form { padding: 1.2rem; }
+}
+
 /* ---------------------------------------------------------------- countries */
 
 .country-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.3rem; }

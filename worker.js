@@ -182,6 +182,16 @@ const DEFAULT_CONTENT = {
     linkLabel: "",
     items: [],
   },
+  reviews: {
+    eyebrow: "Student reviews",
+    title1: "What Our",
+    highlight: "Students Say",
+    subtitle: "Reviews written by students who learn with Tahir. Anyone can add one — it appears on this page straight away.",
+    formTitle: "Leave a review",
+    formNote: "Your name and review are public. Please write about your lessons only.",
+    submitLabel: "Post review",
+    thanks: "Thank you! Your review is now on this page.",
+  },
   footer: {},
 };
 
@@ -510,6 +520,18 @@ async function db(env) {
       env.DB.prepare(
         "CREATE INDEX IF NOT EXISTS discovery_submissions_submitted_at ON discovery_submissions(submitted_at DESC)"
       ),
+      env.DB.prepare(
+        `CREATE TABLE IF NOT EXISTS reviews (
+           id INTEGER PRIMARY KEY AUTOINCREMENT,
+           name TEXT NOT NULL,
+           country TEXT,
+           rating INTEGER NOT NULL DEFAULT 5,
+           text TEXT NOT NULL,
+           hidden INTEGER NOT NULL DEFAULT 0,
+           created_at TEXT NOT NULL
+         )`
+      ),
+      env.DB.prepare("CREATE INDEX IF NOT EXISTS reviews_created_at ON reviews(created_at DESC)"),
     ])
       .then(() => undefined)
       .catch((err) => {
@@ -944,6 +966,107 @@ async function handleApi(request, env, url, ctx) {
       .prepare("SELECT id, name, email, phone, note, created_at FROM leads ORDER BY id DESC LIMIT 200")
       .all();
     return json({ leads: rows.results || [] });
+  }
+
+  /* ----------------------------------------------------------- reviews */
+  // Students post their own reviews. New reviews are public at once; the
+  // signed-in editor can hide or delete any of them.
+
+  if (path === "/api/reviews" && method === "GET") {
+    const database = await db(env);
+    if (!database) return json({ reviews: [] });
+    const rows = await database
+      .prepare(
+        "SELECT id, name, country, rating, text, created_at FROM reviews WHERE hidden = 0 ORDER BY id DESC LIMIT 60"
+      )
+      .all();
+    return json({ reviews: rows.results || [] });
+  }
+
+  if (path === "/api/reviews" && method === "POST") {
+    if (!sameOrigin(request)) return json({ error: "Invalid origin." }, 403);
+    const database = await db(env);
+    if (!database) return json({ error: "Reviews are not available right now." }, 503);
+
+    const ip = request.headers.get("cf-connecting-ip") || "local";
+    const key = `review:${ip}`;
+    const now = Date.now();
+    const recent = (loginAttempts.get(key) || []).filter((t) => now - t < 60 * 60 * 1000);
+    if (recent.length >= 5) {
+      return json({ error: "Too many reviews from this connection. Please try again later." }, 429);
+    }
+
+    let body;
+    try {
+      body = await request.json();
+    } catch {
+      return json({ error: "Invalid request." }, 400);
+    }
+
+    // Hidden honeypot field: bots fill it, people cannot see it.
+    if (cleanText(body.website, 200)) return json({ error: "Invalid request." }, 400);
+
+    const name = cleanText(body.name, 60);
+    const country = cleanText(body.country, 40);
+    const text = cleanText(body.text, 800);
+    const rating = Math.round(Number(body.rating));
+
+    if (name.length < 2) return json({ error: "Please enter your name." }, 400);
+    if (!Number.isFinite(rating) || rating < 1 || rating > 5) {
+      return json({ error: "Please choose a rating from 1 to 5." }, 400);
+    }
+    if (text.length < 10) return json({ error: "Please write at least a few words about your lessons." }, 400);
+
+    recent.push(now);
+    loginAttempts.set(key, recent);
+
+    const createdAt = new Date().toISOString();
+    await database
+      .prepare("INSERT INTO reviews(name, country, rating, text, hidden, created_at) VALUES(?, ?, ?, ?, 0, ?)")
+      .bind(name, country, rating, text, createdAt)
+      .run();
+    const row = await database
+      .prepare("SELECT id, name, country, rating, text, created_at FROM reviews ORDER BY id DESC LIMIT 1")
+      .first();
+    return json({ ok: true, review: row || null });
+  }
+
+  if (path === "/api/reviews/admin/list" && method === "GET") {
+    if (!(await isAuthed(request, env))) return json({ error: "Not signed in." }, 401);
+    const database = await db(env);
+    if (!database) return json({ reviews: [] });
+    const rows = await database
+      .prepare("SELECT id, name, country, rating, text, hidden, created_at FROM reviews ORDER BY id DESC LIMIT 300")
+      .all();
+    return json({ reviews: rows.results || [] });
+  }
+
+  if (path === "/api/reviews/admin/hide" && method === "POST") {
+    if (!sameOrigin(request)) return json({ error: "Invalid origin." }, 403);
+    if (!(await isAuthed(request, env))) return json({ error: "Not signed in." }, 401);
+    let body;
+    try {
+      body = await request.json();
+    } catch {
+      return json({ error: "Invalid request." }, 400);
+    }
+    const id = Number(body.id);
+    if (!Number.isInteger(id) || id < 1) return json({ error: "Invalid request." }, 400);
+    const database = await db(env);
+    if (!database) return json({ error: "Database is not connected." }, 503);
+    await database.prepare("UPDATE reviews SET hidden = ? WHERE id = ?").bind(body.hidden ? 1 : 0, id).run();
+    return json({ ok: true });
+  }
+
+  const reviewId = path.match(/^\/api\/reviews\/(\d+)$/);
+  if (reviewId && method === "DELETE") {
+    if (!sameOrigin(request)) return json({ error: "Invalid origin." }, 403);
+    if (!(await isAuthed(request, env))) return json({ error: "Not signed in." }, 401);
+    const database = await db(env);
+    if (database) {
+      await database.prepare("DELETE FROM reviews WHERE id = ?").bind(Number(reviewId[1])).run();
+    }
+    return json({ ok: true });
   }
 
   /* ------------------------------------- discovery archive (internal only) */

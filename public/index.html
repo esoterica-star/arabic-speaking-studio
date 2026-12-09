@@ -15,7 +15,7 @@
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Cairo:wght@600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/styles.css?v=11" />
+    <link rel="stylesheet" href="/styles.css?v=12" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -50,6 +50,7 @@
           <a href="#batches" id="navBatches">Live batches</a>
           <a href="#countries">Your country</a>
           <a href="#blog" id="navBlog">Blog</a>
+          <a href="#reviews">Reviews</a>
           <a href="#faq">FAQ</a>
           <a href="#contact">Contact</a>
         </div>
@@ -167,6 +168,59 @@
           <div class="post-grid" id="postsList"></div>
         </div>
       </section>
+
+      <!-- reviews ---------------------------------------------------------- -->
+      <section class="section section-cream" id="reviews">
+        <div class="wrap">
+          <div class="section-head center">
+            <p class="eyebrow" id="reviewsEyebrow"></p>
+            <h2><span id="reviewsT1"></span> <span class="hl" id="reviewsH1"></span></h2>
+            <p class="section-sub" id="reviewsSubtitle"></p>
+          </div>
+
+          <div class="review-grid" id="reviewsList"></div>
+
+          <form class="review-form" id="reviewForm" novalidate>
+            <h3 id="reviewFormTitle">Leave a review</h3>
+            <div class="review-fields">
+              <div class="review-field">
+                <label for="reviewName">Your name</label>
+                <input id="reviewName" name="name" type="text" maxlength="60" autocomplete="name" />
+              </div>
+              <div class="review-field">
+                <label for="reviewCountry">Country (optional)</label>
+                <input id="reviewCountry" name="country" type="text" maxlength="40" />
+              </div>
+              <div class="review-field">
+                <label for="reviewRating">Your rating</label>
+                <select id="reviewRating" name="rating">
+                  <option value="5">5 — Excellent</option>
+                  <option value="4">4 — Very good</option>
+                  <option value="3">3 — Good</option>
+                  <option value="2">2 — Fair</option>
+                  <option value="1">1 — Poor</option>
+                </select>
+              </div>
+            </div>
+            <div class="review-field">
+              <label for="reviewText">Your review</label>
+              <textarea id="reviewText" name="text" rows="4" maxlength="800"></textarea>
+            </div>
+            <input
+              class="review-honeypot"
+              id="reviewWebsite"
+              name="website"
+              type="text"
+              tabindex="-1"
+              autocomplete="off"
+              aria-hidden="true"
+            />
+            <button class="btn btn-gold" type="submit" id="reviewSubmit">Post review</button>
+            <p class="review-note" id="reviewFormNote"></p>
+            <p class="review-status" id="reviewStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
     </main>
 
     <!-- footer ------------------------------------------------------------- -->
@@ -250,6 +304,6 @@
     </aside>
     <div class="admin-scrim" id="adminScrim" hidden></div>
 
-    <script src="/app.js?v=11" defer></script>
+    <script src="/app.js?v=12" defer></script>
   </body>
 </html>
